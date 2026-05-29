@@ -6,6 +6,7 @@
 <title>Kelvin — Web Developer for Small Businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -262,10 +263,12 @@ nav{
   width:32px;height:32px;
   background:var(--orange);
   display:flex;align-items:center;justify-content:center;
-  font-size:14px;
   flex-shrink:0;
   margin-top:2px;
 }
+.hero-card-icon svg{width:15px;height:15px;stroke:var(--white)}
+.contact-link-icon svg{width:18px;height:18px;stroke:var(--black);transition:stroke 0.15s}
+.contact-link:hover .contact-link-icon svg{stroke:var(--white)}
 
 .hero-card-text{
   font-size:14px;
@@ -761,7 +764,7 @@ footer{
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-tag">Available for Projects — Lagos, Nigeria</div>
+    <div class="hero-tag">Available for Projects — Delta State, Nigeria</div>
     <h1 class="hero-headline">
       I Build<br>
       <span class="line-orange">Websites</span><br>
@@ -779,21 +782,21 @@ footer{
   <div class="hero-right">
     <div class="hero-card">
       <div class="hero-card-item">
-        <div class="hero-card-icon">🏪</div>
+        <div class="hero-card-icon"><i data-lucide="store"></i></div>
         <div class="hero-card-text">
           <strong>Small Business Owners</strong>
           Need customers to find you, trust you, and contact you — online.
         </div>
       </div>
       <div class="hero-card-item">
-        <div class="hero-card-icon">📦</div>
+        <div class="hero-card-icon"><i data-lucide="package"></i></div>
         <div class="hero-card-text">
           <strong>Product & Service Sellers</strong>
           Need a store or service page that works even while you sleep.
         </div>
       </div>
       <div class="hero-card-item">
-        <div class="hero-card-icon">🚀</div>
+        <div class="hero-card-icon"><i data-lucide="trending-up"></i></div>
         <div class="hero-card-text">
           <strong>Businesses Ready to Grow</strong>
           Done with WhatsApp-only. Ready for a real online presence.
@@ -957,7 +960,7 @@ footer{
     <div class="section-num">04 — About</div>
     <h2 class="about-heading">
       Based in<br>
-      Lagos.<br>
+      Delta State.<br>
       <span class="orange">Building</span><br>
       For Nigeria.
     </h2>
@@ -1000,7 +1003,7 @@ footer{
       </div>
       <div class="anum">
         <span class="anum-val">NG</span>
-        <span class="anum-label">Based in Lagos</span>
+        <span class="anum-label">Delta State</span>
       </div>
     </div>
   </div>
@@ -1022,14 +1025,14 @@ footer{
       </p>
       <div class="contact-methods">
         <a href="https://wa.me/2347019804167" target="_blank" class="contact-link">
-          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-icon"><i data-lucide="message-circle"></i></div>
           <div class="contact-link-text">
             <span class="contact-link-label">Fastest Response</span>
             <span class="contact-link-val">WhatsApp — 07019804167</span>
           </div>
         </a>
         <a href="mailto:honchoempire3@gmail.com" class="contact-link">
-          <div class="contact-link-icon">✉️</div>
+          <div class="contact-link-icon"><i data-lucide="mail"></i></div>
           <div class="contact-link-text">
             <span class="contact-link-label">Email</span>
             <span class="contact-link-val">honchoempire3@gmail.com</span>
@@ -1043,7 +1046,7 @@ footer{
 <!-- FOOTER -->
 <footer>
   <span class="footer-brand">Kelvin<span>.</span></span>
-  <span class="footer-copy">© 2025 HonchoEmpire — Lagos, Nigeria</span>
+  <span class="footer-copy">© 2025 HonchoEmpire — Delta State, Nigeria</span>
 </footer>
 
 <script>
@@ -1059,5 +1062,6 @@ footer{
   }, {threshold: 0.08});
   reveals.forEach(el => obs.observe(el));
 </script>
+<script>lucide.createIcons();</script>
 </body>
 </html>
