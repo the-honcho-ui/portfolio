@@ -1,1080 +1,1063 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Kelvin Smart — HonchoEmpire</title>
+<title>Kelvin — Web Developer for Small Businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #0c0c0b;
-    --bg2: #111110;
-    --bg3: #181817;
-    --surface: #1e1e1c;
-    --border: #2a2a28;
-    --accent: #e8d5a3;
-    --accent2: #c9873a;
-    --text: #e8e6e0;
-    --muted: #6b6960;
-    --dim: #3a3935;
-    --white: #f5f3ee;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Outfit', sans-serif;
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* CUSTOM CURSOR */
-  .cursor {
-    position: fixed;
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
-    mix-blend-mode: difference;
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.12s ease-out, width 0.25s, height 0.25s, opacity 0.2s;
-    opacity: 0.5;
-  }
-  .cursor.expanded { width: 20px; height: 20px; }
-  .cursor-ring.expanded { width: 60px; height: 60px; opacity: 0.2; }
-
-  /* NOISE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    opacity: 0.03;
-    pointer-events: none;
-    z-index: 1000;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 48px;
-    background: linear-gradient(to bottom, var(--bg) 60%, transparent);
-  }
-
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 3px;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 0 48px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg-text {
-    position: absolute;
-    top: 50%;
-    left: -20px;
-    transform: translateY(-50%);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(120px, 20vw, 280px);
-    color: transparent;
-    -webkit-text-stroke: 1px var(--dim);
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
-    letter-spacing: -2px;
-    line-height: 1;
-    opacity: 0;
-    animation: fadeSlideUp 1.2s ease forwards 0.2s;
-  }
-
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeSlideUp 0.8s ease forwards 0.4s;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    height: 1px;
-    background: var(--accent2);
-  }
-
-  .hero-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(64px, 10vw, 130px);
-    line-height: 0.9;
-    letter-spacing: -1px;
-    color: var(--white);
-    opacity: 0;
-    animation: fadeSlideUp 0.8s ease forwards 0.55s;
-  }
-
-  .hero-name span {
-    color: var(--accent);
-    display: block;
-  }
-
-  .hero-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 48px;
-    opacity: 0;
-    animation: fadeSlideUp 0.8s ease forwards 0.7s;
-  }
-
-  .hero-desc {
-    max-width: 420px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--muted);
-    font-weight: 300;
-  }
-
-  .hero-desc strong {
-    color: var(--text);
-    font-weight: 400;
-  }
-
-  .hero-cta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 16px;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 28px;
-    background: var(--accent);
-    color: var(--bg);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-weight: 500;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 28px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s, transform 0.2s;
-  }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-  .scroll-hint {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--dim);
-    text-transform: uppercase;
-    writing-mode: vertical-rl;
-    position: absolute;
-    right: 48px;
-    bottom: 80px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    opacity: 0;
-    animation: fadeSlideUp 0.8s ease forwards 1s;
-  }
-
-  .scroll-hint::after {
-    content: '';
-    width: 1px;
-    height: 48px;
-    background: linear-gradient(to bottom, var(--dim), transparent);
-  }
-
-  /* DIVIDER */
-  .divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-    margin: 0 48px;
-  }
-
-  /* ABOUT */
-  .about {
-    padding: 120px 48px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 32px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-label::before {
-    content: attr(data-num);
-    color: var(--dim);
-  }
-
-  .about-heading {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(36px, 4vw, 56px);
-    line-height: 1.15;
-    color: var(--white);
-    font-weight: 400;
-  }
-
-  .about-heading em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .about-right {
-    padding-top: 60px;
-  }
-
-  .about-text {
-    font-size: 15px;
-    line-height: 1.85;
-    color: var(--muted);
-    margin-bottom: 24px;
-  }
-
-  .about-text strong { color: var(--text); font-weight: 400; }
-
-  .stack-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 40px;
-  }
-
-  .stack-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .stack-tag:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* STATS ROW */
-  .stats {
-    padding: 60px 48px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stat {
-    background: var(--bg);
-    padding: 40px 32px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 56px;
-    color: var(--accent);
-    line-height: 1;
-    display: block;
-  }
-
-  .stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 8px;
-    display: block;
-  }
-
-  /* PROJECTS */
-  .projects {
-    padding: 120px 48px;
-  }
-
-  .projects-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 80px;
-  }
-
-  .projects-heading {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 7vw, 96px);
-    line-height: 0.9;
-    color: var(--white);
-    letter-spacing: -1px;
-  }
-
-  .projects-heading span { color: var(--accent); }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    background: var(--border);
-  }
-
-  .project-card {
-    background: var(--bg2);
-    padding: 48px;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-
-  .project-card:hover { background: var(--bg3); }
-  .project-card:hover::before { transform: scaleX(1); }
-
-  .project-card.featured {
-    grid-column: span 2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .project-num {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--dim);
-    margin-bottom: 24px;
-  }
-
-  .project-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    color: var(--white);
-    margin-bottom: 16px;
-    font-weight: 400;
-    line-height: 1.2;
-  }
-
-  .project-card.featured .project-title {
-    font-size: 40px;
-  }
-
-  .project-desc {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 32px;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .project-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .project-arrow {
-    position: absolute;
-    top: 48px; right: 48px;
-    font-size: 20px;
-    color: var(--dim);
-    transition: color 0.2s, transform 0.2s;
-  }
-  .project-card:hover .project-arrow { color: var(--accent); transform: translate(4px, -4px); }
-
-  .project-visual {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project-visual-inner {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 80px;
-    color: var(--dim);
-    letter-spacing: -2px;
-    opacity: 0.4;
-  }
-
-  .project-visual::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent 60%, var(--accent) 200%);
-    opacity: 0.05;
-  }
-
-  /* SERVICES */
-  .services {
-    padding: 120px 48px;
-    background: var(--bg2);
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--border);
-    margin-top: 80px;
-  }
-
-  .service-card {
-    background: var(--bg2);
-    padding: 48px 40px;
-    transition: background 0.3s;
-  }
-  .service-card:hover { background: var(--bg3); }
-
-  .service-icon {
-    font-size: 28px;
-    margin-bottom: 24px;
-    display: block;
-  }
-
-  .service-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 22px;
-    color: var(--white);
-    margin-bottom: 16px;
-    font-weight: 400;
-  }
-
-  .service-desc {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  /* CONTENT / YOUTUBE */
-  .content-section {
-    padding: 120px 48px;
-  }
-
-  .content-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .content-visual {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 48px;
-    position: relative;
-  }
-
-  .content-visual::before {
-    content: 'HONCHO\AEMPIRE';
-    white-space: pre;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 64px;
-    color: var(--dim);
-    line-height: 0.9;
-    letter-spacing: -1px;
-    display: block;
-    margin-bottom: 32px;
-    opacity: 0.3;
-  }
-
-  .content-stat {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .content-stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 48px;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .content-stat-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .content-heading {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(32px, 3.5vw, 48px);
-    color: var(--white);
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 24px;
-  }
-
-  .content-heading em { font-style: italic; color: var(--accent); }
-
-  .content-text {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--muted);
-    margin-bottom: 40px;
-  }
-
-  /* CONTACT */
-  .contact {
-    padding: 120px 48px;
-    background: var(--bg2);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .contact-bg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(100px, 18vw, 220px);
-    color: transparent;
-    -webkit-text-stroke: 1px var(--dim);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0.3;
-    letter-spacing: -4px;
-  }
-
-  .contact-content {
-    position: relative;
-    z-index: 2;
-  }
-
-  .contact-heading {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(56px, 9vw, 120px);
-    line-height: 0.9;
-    color: var(--white);
-    letter-spacing: -1px;
-    margin-bottom: 24px;
-  }
-
-  .contact-heading span { color: var(--accent); }
-
-  .contact-sub {
-    font-size: 15px;
-    color: var(--muted);
-    margin-bottom: 56px;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.7;
-  }
-
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  /* FOOTER */
-  footer {
-    padding: 40px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--border);
-  }
-
-  .footer-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    letter-spacing: 3px;
-    color: var(--muted);
-  }
-
-  .footer-copy {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: var(--dim);
-    text-transform: uppercase;
-  }
-
-  /* ANIMATIONS */
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(32px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* MOBILE */
-  @media (max-width: 768px) {
-    nav { padding: 20px 24px; }
-    .nav-links { display: none; }
-    .hero { padding: 0 24px 60px; }
-    .hero-bg-text { font-size: 80px; }
-    .scroll-hint { display: none; }
-    .about { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
-    .about-right { padding-top: 0; }
-    .stats { grid-template-columns: repeat(2, 1fr); padding: 0; }
-    .projects { padding: 80px 24px; }
-    .projects-header { flex-direction: column; align-items: flex-start; gap: 24px; }
-    .project-grid { grid-template-columns: 1fr; }
-    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
-    .project-card.featured .project-visual { display: none; }
-    .services { padding: 80px 24px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .content-section { padding: 80px 24px; }
-    .content-inner { grid-template-columns: 1fr; gap: 40px; }
-    .contact { padding: 80px 24px; }
-    footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
-    .divider { margin: 0 24px; }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#f5f3ee;
+  --black:#0f0f0e;
+  --orange:#ff4500;
+  --orange-dark:#cc3700;
+  --mid:#6b6860;
+  --border:#d8d5ce;
+  --white:#ffffff;
+  --surface:#eceae4;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--black);
+  font-family:'Barlow',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 48px;
+  background:var(--bg);
+  border-bottom:2px solid var(--black);
+}
+
+.nav-brand{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:20px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--black);
+  text-decoration:none;
+}
+
+.nav-brand span{color:var(--orange)}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--mid);
+  text-decoration:none;
+  transition:color 0.15s;
+}
+.nav-links a:hover{color:var(--orange)}
+
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  background:var(--orange);
+  color:var(--white);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-decoration:none;
+  font-weight:500;
+  transition:background 0.15s,transform 0.15s;
+}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  padding:140px 48px 80px;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:60px;
+  align-items:center;
+  border-bottom:2px solid var(--black);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;
+  right:-80px;
+  top:50%;
+  transform:translateY(-50%);
+  width:600px;height:600px;
+  border-radius:50%;
+  background:var(--orange);
+  opacity:0.06;
+  pointer-events:none;
+}
+
+.hero-left{}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border:1.5px solid var(--black);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--black);
+  margin-bottom:32px;
+  opacity:0;
+  animation:rise 0.6s ease forwards 0.1s;
+}
+
+.hero-tag::before{
+  content:'';
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--orange);
+  display:inline-block;
+}
+
+.hero-headline{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(72px,10vw,140px);
+  line-height:0.88;
+  text-transform:uppercase;
+  letter-spacing:-2px;
+  color:var(--black);
+  opacity:0;
+  animation:rise 0.7s ease forwards 0.25s;
+}
+
+.hero-headline .line-orange{
+  color:var(--orange);
+  font-style:italic;
+}
+
+.hero-headline .line-outline{
+  -webkit-text-stroke:2px var(--black);
+  color:transparent;
+}
+
+.hero-sub{
+  font-size:16px;
+  line-height:1.7;
+  color:var(--mid);
+  margin-top:36px;
+  max-width:520px;
+  font-weight:300;
+  opacity:0;
+  animation:rise 0.7s ease forwards 0.4s;
+}
+
+.hero-sub strong{color:var(--black);font-weight:500}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:40px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:rise 0.7s ease forwards 0.55s;
+}
+
+.btn-big{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 32px;
+  background:var(--black);
+  color:var(--white);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-decoration:none;
+  font-weight:500;
+  transition:background 0.15s,transform 0.15s;
+}
+.btn-big:hover{background:var(--orange);transform:translateY(-2px)}
+
+.btn-ghost{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 32px;
+  border:2px solid var(--black);
+  color:var(--black);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-decoration:none;
+  font-weight:500;
+  transition:border-color 0.15s,color 0.15s,transform 0.15s;
+}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+
+/* HERO RIGHT */
+.hero-right{
+  opacity:0;
+  animation:rise 0.7s ease forwards 0.65s;
+}
+
+.hero-card{
+  background:var(--black);
+  color:var(--white);
+  padding:40px 36px;
+  position:relative;
+}
+
+.hero-card::before{
+  content:'WHO THIS IS FOR';
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--orange);
+  display:block;
+  margin-bottom:24px;
+}
+
+.hero-card-item{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:18px 0;
+  border-bottom:1px solid #2a2a28;
+}
+.hero-card-item:last-child{border-bottom:none}
+
+.hero-card-icon{
+  width:32px;height:32px;
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.hero-card-text{
+  font-size:14px;
+  line-height:1.6;
+  color:#c8c5be;
+  font-weight:300;
+}
+
+.hero-card-text strong{
+  color:var(--white);
+  font-weight:500;
+  display:block;
+  margin-bottom:2px;
+}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--orange);
+  padding:14px 0;
+  overflow:hidden;
+  border-bottom:2px solid var(--black);
+}
+
+.ticker-inner{
+  display:flex;
+  gap:0;
+  white-space:nowrap;
+  animation:ticker 25s linear infinite;
+}
+
+.ticker-text{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--white);
+  padding-right:60px;
+  flex-shrink:0;
+}
+
+.ticker-text span{color:rgba(255,255,255,0.4);margin:0 20px}
+
+@keyframes ticker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ── WORK ── */
+.work{
+  padding:100px 48px;
+  border-bottom:2px solid var(--black);
+}
+
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:60px;
+}
+
+.section-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:12px;
+}
+
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(48px,7vw,88px);
+  text-transform:uppercase;
+  line-height:0.9;
+  letter-spacing:-1px;
+}
+
+.project-list{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+.project-row{
+  display:grid;
+  grid-template-columns:80px 1fr 200px 160px;
+  align-items:center;
+  gap:32px;
+  padding:32px 0;
+  border-bottom:1.5px solid var(--border);
+  text-decoration:none;
+  color:inherit;
+  transition:background 0.2s;
+  position:relative;
+  cursor:default;
+}
+
+.project-row:first-child{border-top:1.5px solid var(--border)}
+
+.project-row::after{
+  content:'';
+  position:absolute;
+  left:0;bottom:-1.5px;
+  height:2px;
+  width:0;
+  background:var(--orange);
+  transition:width 0.4s ease;
+}
+.project-row:hover::after{width:100%}
+.project-row:hover .project-row-num{color:var(--orange)}
+
+.project-row-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--border);
+  transition:color 0.2s;
+  font-weight:500;
+}
+
+.project-row-main{}
+
+.project-row-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:26px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:6px;
+}
+
+.project-row-desc{
+  font-size:13px;
+  color:var(--mid);
+  line-height:1.5;
+  font-weight:300;
+  max-width:480px;
+}
+
+.project-row-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:flex-end;
+}
+
+.ptag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:4px 10px;
+  background:var(--surface);
+  color:var(--mid);
+  border:1px solid var(--border);
+}
+
+.project-row-status{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  text-align:right;
+}
+
+.status-live{color:var(--orange)}
+.status-built{color:var(--mid)}
+
+/* ── SERVICES ── */
+.services{
+  padding:100px 48px;
+  background:var(--black);
+  border-bottom:2px solid var(--black);
+}
+
+.services .section-title{color:var(--white)}
+.services .section-num{color:var(--orange)}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-top:60px;
+  background:var(--mid);
+}
+
+.svc{
+  background:var(--black);
+  padding:44px 36px;
+  transition:background 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.svc:hover{background:#1a1a18}
+.svc::before{
+  content:attr(data-num);
+  position:absolute;
+  top:24px;right:28px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:64px;
+  color:#1e1e1c;
+  line-height:1;
+  pointer-events:none;
+}
+
+.svc-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:22px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  color:var(--white);
+  margin-bottom:14px;
+  margin-top:8px;
+}
+
+.svc-desc{
+  font-size:13px;
+  line-height:1.7;
+  color:#6b6860;
+  font-weight:300;
+}
+
+.svc-mark{
+  width:28px;height:4px;
+  background:var(--orange);
+  margin-bottom:20px;
+}
+
+/* ── ABOUT ── */
+.about{
+  padding:100px 48px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+  border-bottom:2px solid var(--black);
+}
+
+.about-left .section-num{margin-bottom:12px}
+
+.about-heading{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(44px,6vw,80px);
+  text-transform:uppercase;
+  line-height:0.92;
+  letter-spacing:-1px;
+}
+
+.about-heading .orange{color:var(--orange)}
+
+.about-text{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--mid);
+  margin-bottom:20px;
+  font-weight:300;
+}
+.about-text strong{color:var(--black);font-weight:500}
+
+.stack{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:36px;
+}
+
+.stag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:7px 14px;
+  border:1.5px solid var(--black);
+  color:var(--black);
+  transition:background 0.15s,color 0.15s;
+}
+.stag:hover{background:var(--black);color:var(--white)}
+
+.about-numbers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--border);
+  border:2px solid var(--black);
+}
+
+.anum{
+  background:var(--bg);
+  padding:36px 28px;
+  text-align:center;
+}
+
+.anum-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:56px;
+  color:var(--orange);
+  line-height:1;
+  display:block;
+}
+
+.anum-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--mid);
+  margin-top:6px;
+  display:block;
+}
+
+/* ── CONTACT ── */
+.contact{
+  padding:100px 48px;
+  background:var(--orange);
+  position:relative;
+  overflow:hidden;
+}
+
+.contact::before{
+  content:'CONTACT';
+  position:absolute;
+  right:-40px;top:50%;
+  transform:translateY(-50%);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(120px,18vw,220px);
+  color:rgba(0,0,0,0.08);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:-4px;
+  line-height:1;
+}
+
+.contact-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.contact-heading{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(56px,8vw,100px);
+  text-transform:uppercase;
+  line-height:0.88;
+  letter-spacing:-2px;
+  color:var(--white);
+}
+
+.contact-heading span{
+  -webkit-text-stroke:2px var(--white);
+  color:transparent;
+}
+
+.contact-sub{
+  font-size:16px;
+  line-height:1.7;
+  color:rgba(255,255,255,0.75);
+  margin-bottom:40px;
+  font-weight:300;
+}
+
+.contact-methods{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.contact-link{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px 24px;
+  background:var(--white);
+  color:var(--black);
+  text-decoration:none;
+  transition:background 0.15s,transform 0.15s;
+}
+.contact-link:hover{background:var(--black);color:var(--white);transform:translateX(6px)}
+
+.contact-link-icon{
+  font-size:18px;
+  width:32px;
+  text-align:center;
+  flex-shrink:0;
+}
+
+.contact-link-text{}
+
+.contact-link-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--mid);
+  display:block;
+  margin-bottom:2px;
+}
+.contact-link:hover .contact-link-label{color:rgba(255,255,255,0.5)}
+
+.contact-link-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:18px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:28px 48px;
+  background:var(--black);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.footer-brand{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--white);
+}
+.footer-brand span{color:var(--orange)}
+
+.footer-copy{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:#3a3935;
+  text-transform:uppercase;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes rise{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:110px 20px 60px;gap:40px}
+  .hero::after{display:none}
+  .hero-right{order:-1}
+  .hero-card{padding:28px 24px}
+  .work{padding:60px 20px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:16px}
+  .project-row{grid-template-columns:40px 1fr;gap:16px}
+  .project-row-tags,.project-row-status{display:none}
+  .services{padding:60px 20px}
+  .services-grid{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:48px;padding:60px 20px}
+  .contact{padding:60px 20px}
+  .contact-inner{grid-template-columns:1fr;gap:40px}
+  footer{padding:24px 20px;flex-direction:column;gap:12px;text-align:center}
+}
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">HonchoEmpire</a>
+  <a href="#" class="nav-brand">Kelvin<span>.</span></a>
   <ul class="nav-links">
-    <li><a href="#projects">Work</a></li>
+    <li><a href="#work">Work</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">About</a></li>
   </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/2347019804167" target="_blank" class="nav-cta">WhatsApp Me ↗</a>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg-text">KELVIN</div>
-  <div class="hero-eyebrow">Freelance Web Developer — Lagos, Nigeria</div>
-  <h1 class="hero-name">
-    Kelvin<br>
-    <span>Smart.</span>
-  </h1>
-  <div class="hero-bottom">
-    <p class="hero-desc">
-      I build <strong>websites and software</strong> for small businesses — fast, functional, and built to actually <strong>work for your business</strong>. Not just look good.
+  <div class="hero-left">
+    <div class="hero-tag">Available for Projects — Lagos, Nigeria</div>
+    <h1 class="hero-headline">
+      I Build<br>
+      <span class="line-orange">Websites</span><br>
+      <span class="line-outline">That Sell.</span>
+    </h1>
+    <p class="hero-sub">
+      My name is <strong>Kelvin</strong>. I build websites and web applications for <strong>small businesses in Nigeria</strong> — fast, functional, and built to bring you customers. Not just look good.
     </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View My Work ↓</a>
-      <a href="#contact" class="btn-outline">Let's Talk</a>
+    <div class="hero-actions">
+      <a href="#work" class="btn-big">See My Work ↓</a>
+      <a href="mailto:honchoempire3@gmail.com" class="btn-ghost">Email Me</a>
     </div>
   </div>
-  <div class="scroll-hint">Scroll</div>
-</section>
 
-<div class="divider"></div>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-left reveal">
-    <div class="section-label" data-num="01">About</div>
-    <h2 class="about-heading">
-      Building things<br>that <em>actually</em><br>make money.
-    </h2>
-  </div>
-  <div class="about-right reveal">
-    <p class="about-text">
-      I'm a freelance web developer based in Lagos, operating under the brand <strong>HonchoEmpire</strong>. I work with small business owners who need more than a pretty page — they need a system that brings customers, handles orders, and runs even when they're offline.
-    </p>
-    <p class="about-text">
-      My work spans custom web apps, SaaS platforms, business dashboards, and AI-integrated workflows. Every project is built with <strong>real business outcomes in mind</strong> — not just clean code.
-    </p>
-    <div class="stack-grid">
-      <span class="stack-tag">Laravel</span>
-      <span class="stack-tag">PHP</span>
-      <span class="stack-tag">React</span>
-      <span class="stack-tag">MySQL</span>
-      <span class="stack-tag">Vite</span>
-      <span class="stack-tag">Tailwind</span>
-      <span class="stack-tag">JavaScript</span>
-      <span class="stack-tag">AI Workflows</span>
-      <span class="stack-tag">REST APIs</span>
-      <span class="stack-tag">VPS Deploy</span>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-item">
+        <div class="hero-card-icon">🏪</div>
+        <div class="hero-card-text">
+          <strong>Small Business Owners</strong>
+          Need customers to find you, trust you, and contact you — online.
+        </div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon">📦</div>
+        <div class="hero-card-text">
+          <strong>Product & Service Sellers</strong>
+          Need a store or service page that works even while you sleep.
+        </div>
+      </div>
+      <div class="hero-card-item">
+        <div class="hero-card-icon">🚀</div>
+        <div class="hero-card-text">
+          <strong>Businesses Ready to Grow</strong>
+          Done with WhatsApp-only. Ready for a real online presence.
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="stat reveal">
-    <span class="stat-num">8+</span>
-    <span class="stat-label">Projects Built</span>
-  </div>
-  <div class="stat reveal">
-    <span class="stat-num">4+</span>
-    <span class="stat-label">Business Types Served</span>
-  </div>
-  <div class="stat reveal">
-    <span class="stat-num">100%</span>
-    <span class="stat-label">Custom Builds</span>
-  </div>
-  <div class="stat reveal">
-    <span class="stat-num">AI</span>
-    <span class="stat-label">Integrated Workflows</span>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-text">Laravel <span>✦</span> React <span>✦</span> PHP <span>✦</span> MySQL <span>✦</span> Paystack <span>✦</span> VPS Deployment <span>✦</span> Web Apps <span>✦</span> Custom Builds <span>✦</span> Small Business Nigeria <span>✦</span></span>
+    <span class="ticker-text">Laravel <span>✦</span> React <span>✦</span> PHP <span>✦</span> MySQL <span>✦</span> Paystack <span>✦</span> VPS Deployment <span>✦</span> Web Apps <span>✦</span> Custom Builds <span>✦</span> Small Business Nigeria <span>✦</span></span>
+    <span class="ticker-text">Laravel <span>✦</span> React <span>✦</span> PHP <span>✦</span> MySQL <span>✦</span> Paystack <span>✦</span> VPS Deployment <span>✦</span> Web Apps <span>✦</span> Custom Builds <span>✦</span> Small Business Nigeria <span>✦</span></span>
   </div>
 </div>
 
-<!-- PROJECTS -->
-<section class="projects" id="projects">
-  <div class="projects-header reveal">
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="section-header reveal">
     <div>
-      <div class="section-label" data-num="02">Selected Work</div>
-      <h2 class="projects-heading">What I've<br><span>Built.</span></h2>
+      <div class="section-num">02 — Selected Work</div>
+      <h2 class="section-title">What I've<br>Built.</h2>
     </div>
   </div>
 
-  <div class="project-grid">
+  <div class="project-list">
 
-    <!-- FEATURED -->
-    <div class="project-card featured reveal">
-      <div>
-        <div class="project-num">001 — Featured</div>
-        <h3 class="project-title">Boutique Fashion SaaS Platform</h3>
-        <p class="project-desc">A full multi-tenant SaaS platform where boutique owners get their own slug-based store URL, manage products with per-size stock variants, and receive orders via WhatsApp or Paystack. Built with a superadmin layer, staff access controls, and deployed on a Contabo VPS with CyberPanel.</p>
-        <div class="project-tags">
-          <span class="project-tag">Laravel 12</span>
-          <span class="project-tag">React</span>
-          <span class="project-tag">Vite</span>
-          <span class="project-tag">Tailwind</span>
-          <span class="project-tag">Paystack</span>
-          <span class="project-tag">Multi-tenant</span>
-          <span class="project-tag">VPS</span>
-        </div>
+    <div class="project-row reveal">
+      <div class="project-row-num">001</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Boutique Fashion SaaS Platform</div>
+        <div class="project-row-desc">Multi-tenant platform where boutique owners get their own store URL, manage products with per-size stock variants, and receive orders via WhatsApp or Paystack. Superadmin layer, staff access controls, full VPS deployment.</div>
       </div>
-      <div class="project-visual">
-        <span class="project-visual-inner">SAAS</span>
+      <div class="project-row-tags">
+        <span class="ptag">Laravel 12</span>
+        <span class="ptag">React</span>
+        <span class="ptag">Paystack</span>
+        <span class="ptag">Multi-tenant</span>
       </div>
+      <div class="project-row-status status-built">Built & Deployed</div>
     </div>
 
-    <!-- BUSINESS TRUST -->
-    <div class="project-card reveal">
-      <div class="project-num">002</div>
-      <span class="project-arrow">↗</span>
-      <h3 class="project-title">Business Trust — Stock & Sales Tracker</h3>
-      <p class="project-desc">An anti-theft stock and sales tracker for Nigerian SMEs. Features daily stock opens, staff sales recording, closing counts and Telegram alerts. Supports four business types via a single codebase. Live at business.connectsfin.com.</p>
-      <div class="project-tags">
-        <span class="project-tag">Laravel 12</span>
-        <span class="project-tag">Telegram API</span>
-        <span class="project-tag">Multi-type</span>
-        <span class="project-tag">Live</span>
+    <div class="project-row reveal">
+      <div class="project-row-num">002</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Business Trust — Stock & Sales Tracker</div>
+        <div class="project-row-desc">Anti-theft stock and sales tracker for Nigerian SMEs. Daily stock opens, staff sales recording, closing counts and Telegram alerts. Supports provision stores, boutiques, gas stations and pharmacies from one codebase.</div>
       </div>
+      <div class="project-row-tags">
+        <span class="ptag">Laravel 12</span>
+        <span class="ptag">Telegram API</span>
+        <span class="ptag">Multi-type</span>
+      </div>
+      <div class="project-row-status status-live">Live</div>
     </div>
 
-    <!-- SOCIAL MEDIA APP -->
-    <div class="project-card reveal">
-      <div class="project-num">003</div>
-      <span class="project-arrow">↗</span>
-      <h3 class="project-title">Real-Time Social Media App</h3>
-      <p class="project-desc">A Laravel-based social platform with real-time likes and comments using Laravel Reverb WebSockets. Polymorphic comments with reply support, broadcasting events, and Vanilla JS/Axios interactions.</p>
-      <div class="project-tags">
-        <span class="project-tag">Laravel</span>
-        <span class="project-tag">Reverb</span>
-        <span class="project-tag">WebSockets</span>
-        <span class="project-tag">Axios</span>
+    <div class="project-row reveal">
+      <div class="project-row-num">003</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Real-Time Social Media App</div>
+        <div class="project-row-desc">Social platform with real-time likes and comments using Laravel Reverb WebSockets. Polymorphic comments with reply support, broadcasting events, and Vanilla JS/Axios interactions.</div>
       </div>
+      <div class="project-row-tags">
+        <span class="ptag">Laravel</span>
+        <span class="ptag">WebSockets</span>
+        <span class="ptag">Reverb</span>
+      </div>
+      <div class="project-row-status status-built">Built</div>
     </div>
 
-    <!-- INVENTORY DASHBOARD -->
-    <div class="project-card reveal">
-      <div class="project-num">004</div>
-      <span class="project-arrow">↗</span>
-      <h3 class="project-title">Product Inventory & Order Dashboard</h3>
-      <p class="project-desc">A full inventory and order management dashboard built to demonstrate employer-grade skills. Laravel API backend with a React frontend, deployed to a live subdomain on a Contabo VPS.</p>
-      <div class="project-tags">
-        <span class="project-tag">Laravel</span>
-        <span class="project-tag">React</span>
-        <span class="project-tag">REST API</span>
-        <span class="project-tag">VPS Deploy</span>
+    <div class="project-row reveal">
+      <div class="project-row-num">004</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Product Inventory & Order Dashboard</div>
+        <div class="project-row-desc">Full inventory and order management system with Laravel API backend and React frontend. Staff and admin roles, product tracking, order processing — deployed to a live subdomain.</div>
       </div>
+      <div class="project-row-tags">
+        <span class="ptag">Laravel</span>
+        <span class="ptag">React</span>
+        <span class="ptag">REST API</span>
+      </div>
+      <div class="project-row-status status-built">Built & Deployed</div>
     </div>
 
-    <!-- DIGITAL MENU -->
-    <div class="project-card reveal">
-      <div class="project-num">005</div>
-      <span class="project-arrow">↗</span>
-      <h3 class="project-title">Digital Menu System</h3>
-      <p class="project-desc">A scannable digital menu for restaurants and food businesses. Built as a single-file deploy with a clean, mobile-first browsing experience. Part of the HonchoEmpire YouTube tutorial series.</p>
-      <div class="project-tags">
-        <span class="project-tag">HTML/CSS/JS</span>
-        <span class="project-tag">Mobile-First</span>
-        <span class="project-tag">GitHub Pages</span>
+    <div class="project-row reveal">
+      <div class="project-row-num">005</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Church Youth Program Registration</div>
+        <div class="project-row-desc">Registration and admin dashboard system for a church youth program. Full Laravel backend with admin panel for managing registrations and attendance tracking. Delivered on time within client budget.</div>
       </div>
+      <div class="project-row-tags">
+        <span class="ptag">Laravel</span>
+        <span class="ptag">Admin Panel</span>
+        <span class="ptag">Client Project</span>
+      </div>
+      <div class="project-row-status status-live">Live</div>
     </div>
 
-    <!-- CHURCH REGISTRATION -->
-    <div class="project-card reveal">
-      <div class="project-num">006</div>
-      <span class="project-arrow">↗</span>
-      <h3 class="project-title">Church Youth Program Registration</h3>
-      <p class="project-desc">A registration and admin dashboard system for a church youth program. Full Laravel backend with admin panel for managing registrations and attendance. Delivered within client budget and timeline.</p>
-      <div class="project-tags">
-        <span class="project-tag">Laravel</span>
-        <span class="project-tag">Admin Dashboard</span>
-        <span class="project-tag">Client Project</span>
+    <div class="project-row reveal">
+      <div class="project-row-num">006</div>
+      <div class="project-row-main">
+        <div class="project-row-title">Digital Menu & Booking Systems</div>
+        <div class="project-row-desc">Scannable digital menus for restaurants and online booking pages for service businesses. Mobile-first, fast loading, built to replace DM chaos with an automated system that works around the clock.</div>
       </div>
+      <div class="project-row-tags">
+        <span class="ptag">HTML/CSS/JS</span>
+        <span class="ptag">Mobile-First</span>
+        <span class="ptag">GitHub Pages</span>
+      </div>
+      <div class="project-row-status status-built">Built</div>
     </div>
 
   </div>
 </section>
-
-<div class="divider"></div>
 
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="reveal">
-    <div class="section-label" data-num="03">What I Do</div>
-    <h2 class="projects-heading" style="font-size: clamp(40px, 6vw, 80px);">Services<span>.</span></h2>
+    <div class="section-num">03 — What I Do</div>
+    <h2 class="section-title">Services.</h2>
   </div>
   <div class="services-grid">
-    <div class="service-card reveal">
-      <span class="service-icon">⬡</span>
-      <h3 class="service-title">Business Websites</h3>
-      <p class="service-desc">Custom websites built to convert visitors into customers. Clear offers, fast load times, mobile-first, and designed around how your customers actually behave online.</p>
+    <div class="svc reveal" data-num="01">
+      <div class="svc-mark"></div>
+      <div class="svc-title">Business Websites</div>
+      <p class="svc-desc">Custom websites that tell people who you are, what you sell, and how to reach you — before they even scroll. Built for conversion, not just aesthetics.</p>
     </div>
-    <div class="service-card reveal">
-      <span class="service-icon">◈</span>
-      <h3 class="service-title">Web Applications</h3>
-      <p class="service-desc">Full-stack web apps for businesses that need more than a page. Inventory systems, booking platforms, order management, staff dashboards — built to run your operations.</p>
+    <div class="svc reveal" data-num="02">
+      <div class="svc-mark"></div>
+      <div class="svc-title">Web Applications</div>
+      <p class="svc-desc">Inventory systems, order management, staff dashboards, booking platforms. If your business needs a system to run it — I build that.</p>
     </div>
-    <div class="service-card reveal">
-      <span class="service-icon">◎</span>
-      <h3 class="service-title">SaaS Platforms</h3>
-      <p class="service-desc">Multi-tenant SaaS builds with user management, subscriptions, and scalable architecture. From concept to deployed product, built on Laravel and React.</p>
+    <div class="svc reveal" data-num="03">
+      <div class="svc-mark"></div>
+      <div class="svc-title">SaaS Platforms</div>
+      <p class="svc-desc">Multi-tenant platforms with user management, subscriptions and scalable architecture. From idea to deployed product on Laravel and React.</p>
     </div>
-    <div class="service-card reveal">
-      <span class="service-icon">⬔</span>
-      <h3 class="service-title">Payment Integration</h3>
-      <p class="service-desc">Paystack, Flutterwave, and custom checkout flows. Seamless online payment for Nigerian businesses — including per-store keys and split payment setups.</p>
+    <div class="svc reveal" data-num="04">
+      <div class="svc-mark"></div>
+      <div class="svc-title">Payment Integration</div>
+      <p class="svc-desc">Paystack and Flutterwave integration for Nigerian businesses. Custom checkout flows, per-store keys, and seamless online payment that customers trust.</p>
     </div>
-    <div class="service-card reveal">
-      <span class="service-icon">◐</span>
-      <h3 class="service-title">AI-Powered Features</h3>
-      <p class="service-desc">Integrate AI into your product. From AI-assisted content generation to automated workflows and intelligent dashboards — built fast using modern AI development tools.</p>
+    <div class="svc reveal" data-num="05">
+      <div class="svc-mark"></div>
+      <div class="svc-title">AI-Powered Features</div>
+      <p class="svc-desc">Integrate AI into your product — automated workflows, intelligent dashboards, AI-assisted content generation. Built fast using modern development tools.</p>
     </div>
-    <div class="service-card reveal">
-      <span class="service-icon">⬡</span>
-      <h3 class="service-title">VPS Deployment</h3>
-      <p class="service-desc">Full deployment to your VPS — CyberPanel, Nginx, SSL, domain setup, environment config. Your site goes live properly, not just locally.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTENT -->
-<section class="content-section" id="content">
-  <div class="content-inner">
-    <div class="content-visual reveal">
-      <div class="content-stat">
-        <span class="content-stat-num">YT</span>
-        <span class="content-stat-label">+ TikTok</span>
-      </div>
-      <div class="content-stat">
-        <span class="content-stat-num">1</span>
-        <span class="content-stat-label">Prompt. One File. Free Deploy.</span>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="section-label" data-num="04">Content</div>
-      <h2 class="content-heading">
-        I also teach<br><em>building fast</em><br>with AI.
-      </h2>
-      <p class="content-text">
-        On YouTube and TikTok under HonchoEmpire, I document how to build real projects quickly using AI tools. The format is simple — one prompt, one file, free deploy. No fluff, no theory. Just working things you can ship.
-      </p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <a href="https://youtube.com/@HonchoEmpire" target="_blank" class="btn-primary">YouTube Channel ↗</a>
-        <a href="#contact" class="btn-outline">Work With Me</a>
-      </div>
+    <div class="svc reveal" data-num="06">
+      <div class="svc-mark"></div>
+      <div class="svc-title">VPS Deployment</div>
+      <p class="svc-desc">Full deployment to your server — CyberPanel, Nginx, SSL, domain config. Your site goes live properly and stays live. No handover confusion.</p>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-num">04 — About</div>
+    <h2 class="about-heading">
+      Based in<br>
+      Lagos.<br>
+      <span class="orange">Building</span><br>
+      For Nigeria.
+    </h2>
+  </div>
+  <div class="reveal">
+    <p class="about-text">
+      I'm <strong>Kelvin</strong>, a freelance web developer operating under the brand <strong>HonchoEmpire</strong>. I work with small business owners who are tired of losing customers because their online presence isn't doing its job.
+    </p>
+    <p class="about-text">
+      Every project I build starts with one question — <strong>what does this business actually need this website to do?</strong> The answer shapes everything: the structure, the content, the contact flow, the tech stack.
+    </p>
+    <p class="about-text">
+      I work fast, communicate clearly, and I don't disappear after launch.
+    </p>
+    <div class="stack">
+      <span class="stag">Laravel</span>
+      <span class="stag">PHP</span>
+      <span class="stag">React</span>
+      <span class="stag">MySQL</span>
+      <span class="stag">Vite</span>
+      <span class="stag">Tailwind</span>
+      <span class="stag">JavaScript</span>
+      <span class="stag">REST APIs</span>
+      <span class="stag">Paystack</span>
+      <span class="stag">VPS / CyberPanel</span>
+      <span class="stag">AI Workflows</span>
+    </div>
+    <div class="about-numbers" style="margin-top:48px">
+      <div class="anum">
+        <span class="anum-val">6+</span>
+        <span class="anum-label">Projects Built</span>
+      </div>
+      <div class="anum">
+        <span class="anum-val">4</span>
+        <span class="anum-label">Business Types</span>
+      </div>
+      <div class="anum">
+        <span class="anum-val">100%</span>
+        <span class="anum-label">Custom Builds</span>
+      </div>
+      <div class="anum">
+        <span class="anum-val">NG</span>
+        <span class="anum-label">Based in Lagos</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="contact-bg">TALK</div>
-  <div class="contact-content reveal">
-    <div class="section-label" data-num="05" style="justify-content: center;">Contact</div>
-    <h2 class="contact-heading">
-      Got a project<br><span>in mind?</span>
-    </h2>
-    <p class="contact-sub">
-      Whether you need a website, a web app, or something custom built for your business — let's talk about it. I respond fast.
-    </p>
-    <div class="contact-links">
-      <a href="mailto:honchoempire3@gmail.com" class="btn-primary">honchoempire3@gmail.com ↗</a>
-      <a href="https://wa.me/2349000000000" target="_blank" class="btn-outline">WhatsApp</a>
+  <div class="contact-inner">
+    <div class="reveal">
+      <h2 class="contact-heading">
+        Let's<br>
+        <span>Build</span><br>
+        Something.
+      </h2>
+    </div>
+    <div class="reveal">
+      <p class="contact-sub">
+        Got a business that needs a website, a system, or a complete digital setup? Tell me what you need. I respond fast and I keep it straight.
+      </p>
+      <div class="contact-methods">
+        <a href="https://wa.me/2347019804167" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💬</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Fastest Response</span>
+            <span class="contact-link-val">WhatsApp — 07019804167</span>
+          </div>
+        </a>
+        <a href="mailto:honchoempire3@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉️</div>
+          <div class="contact-link-text">
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-val">honchoempire3@gmail.com</span>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <span class="footer-logo">HonchoEmpire</span>
-  <span class="footer-copy">© 2025 Kelvin Smart — Lagos, Nigeria</span>
+  <span class="footer-brand">Kelvin<span>.</span></span>
+  <span class="footer-copy">© 2025 HonchoEmpire — Lagos, Nigeria</span>
 </footer>
 
 <script>
-  // CURSOR
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.classList.add('expanded'); ring.classList.add('expanded'); });
-    el.addEventListener('mouseleave', () => { cursor.classList.remove('expanded'); ring.classList.remove('expanded'); });
-  });
-
   // SCROLL REVEAL
   const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        obs.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+  }, {threshold: 0.08});
+  reveals.forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
